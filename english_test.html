@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learn English Test</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: auto;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.dark {
+  background: #222;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Learn English Test</h2>
+
+  <p id="timer">Time: 60</p>
+
+  <div id="quiz"></div>
+
+  <button onclick="nextQuestion()">Next</button>
+  <button onclick="toggleDarkMode()">Dark Mode</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+const questions = [
+{
+q: "She ___ to school every day.",
+options: ["go", "goes", "going"],
+answer: 1
+},
+{
+q: "They ___ playing now.",
+options: ["is", "are", "am"],
+answer: 1
+},
+{
+q: "I ___ a book yesterday.",
+options: ["read", "reads", "reading"],
+answer: 0
+},
+{
+q: "He ___ from Uzbekistan.",
+options: ["is", "are", "am"],
+answer: 0
+},
+{
+q: "We ___ dinner at 7.",
+options: ["have", "has", "having"],
+answer: 0
+}
+];
+
+let current = 0;
+let score = 0;
+let time = 60;
+
+function loadQuestion() {
+  let q = questions[current];
+  let html = "<h3>" + q.q + "</h3>";
+  
+  q.options.forEach((opt, i) => {
+    html += `<button onclick="checkAnswer(${i})">${opt}</button><br>`;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer(i) {
+  if (i === questions[current].answer) {
+    score++;
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerHTML =
+    "Your score: " + score + " / " + questions.length +
+    " (" + Math.round((score/questions.length)*100) + "%)";
+}
+
+function toggleDarkMode() {
+  document.body.classList.toggle("dark");
+}
+
+setInterval(() => {
+  time--;
+  document.getElementById("timer").innerText = "Time: " + time;
+  if (time <= 0) {
+    showResult();
+  }
+}, 1000);
+
+loadQuestion();
+</script>
+
+</body>
+</html>
